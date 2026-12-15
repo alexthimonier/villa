@@ -1,0 +1,154 @@
+{
+  "9R-01-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-02-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-03-r6": {
+    "accepted_holes": 0,
+    "large_disagreements": 1,
+    "moved_cells": 0,
+    "review": [
+      {
+        "column": 8,
+        "columns": 13,
+        "filled_cells": 113,
+        "reason": "large_disagreement",
+        "row": 8,
+        "rows": 13
+      }
+    ],
+    "skipped_holes": 1
+  },
+  "9R-04-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-05-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-06-r6": {
+    "accepted_holes": 0,
+    "large_disagreements": 0,
+    "moved_cells": 0,
+    "review": [
+      {
+        "column": 8,
+        "columns": 13,
+        "filled_cells": 113,
+        "reason": "unverified",
+        "row": 8,
+        "rows": 13
+      }
+    ],
+    "skipped_holes": 1
+  },
+  "9R-07-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-08-r6": {
+    "accepted_holes": 0,
+    "large_disagreements": 1,
+    "moved_cells": 0,
+    "review": [
+      {
+        "column": 8,
+        "columns": 13,
+        "filled_cells": 113,
+        "reason": "large_disagreement",
+        "row": 8,
+        "rows": 13
+      }
+    ],
+    "skipped_holes": 1
+  },
+  "9R-09-r6": {
+    "accepted_holes": 0,
+    "large_disagreements": 0,
+    "moved_cells": 0,
+    "review": [
+      {
+        "column": 8,
+        "columns": 13,
+        "filled_cells": 113,
+        "reason": "unverified",
+        "row": 8,
+        "rows": 13
+      }
+    ],
+    "skipped_holes": 1
+  },
+  "9R-10-r6": {
+    "accepted_holes": 0,
+    "large_disagreements": 0,
+    "moved_cells": 0,
+    "review": [
+      {
+        "column": 8,
+        "columns": 13,
+        "filled_cells": 113,
+        "reason": "unverified",
+        "row": 8,
+        "rows": 13
+      }
+    ],
+    "skipped_holes": 1
+  },
+  "9R-11-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-12-r6": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 113,
+    "review": [],
+    "skipped_holes": 0
+  },
+  "9R-13-r6": {
+    "accepted_holes": 0,
+    "large_disagreements": 1,
+    "moved_cells": 0,
+    "review": [
+      {
+        "column": 8,
+        "columns": 13,
+        "filled_cells": 113,
+        "reason": "large_disagreement",
+        "row": 8,
+        "rows": 13
+      }
+    ],
+    "skipped_holes": 1
+  },
+  "9R-14-r10": {
+    "accepted_holes": 1,
+    "large_disagreements": 0,
+    "moved_cells": 317,
+    "review": [],
+    "skipped_holes": 0
+  }
+}
