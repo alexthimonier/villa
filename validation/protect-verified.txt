@@ -1,0 +1,18 @@
+PR #3009 | 0397e69567d04ecada77bc806131b6d2afdeccea | grow_steps=0 | RNG 42 | one thread | resume-opt skip
+CLI SHA256 e9f7cfbe9196e2c52b222dac86cc93028d9562ab0d7b7c3ef4705726a3f65cfb
+stock800   42x42 offset=[2,2] distance=21.799652->0.062615 moved=197 maximum witness drift=29.879722 old six-array match=YES
+           SHA256 fda9a93969ea845dbf8a6861cda692b70e5b4946737c2e23c5af8d6e455090cb
+locked800  38x38 offset=[0,0] distance=21.799652->2.826136 moved=193 maximum witness drift=0.000000 old six-array match=YES
+           SHA256 34c8291ab6593386120317be6d0f32ec9c0c3a09200ed038faff4bb0c345b6c2
+masked800  38x38 offset=[0,0] distance=21.799652->2.826136 moved=193 maximum witness drift=0.000000 old six-array match=YES
+           SHA256 7435f78593259e4e2730c7c6e71517f21f1d9fbd51ff735841d5d6851a36ed2b
+           Restore and retained revision match 12/12 arrays. Exclusion and hidden XYZ at (5,5) intact.
+stock139   36x36 offset=[2,2] distance=2.084786->0.002561 moved=197 maximum witness drift=2.073630 old six-array match=YES
+           SHA256 7e66df5c512676a34dc6ed6adbc8ab7f29ff44ac118a5b06f847fe6e14775cb6
+locked139  32x32 offset=[0,0] distance=2.084786->0.098794 moved=193 maximum witness drift=0.000000 old six-array match=YES
+           SHA256 05b72f9b84c5b94a78fcee29f74e1f4266b39dd859a79749c3e84ff237b6c842
+restore139 32x32 offset=[0,0] distance=2.084786->0.098794 moved=193 maximum witness drift=0.000000 old six-array match=YES
+           SHA256 e370ada7d26594686c8579c5ef748b56c84c32f72505b5850125ee7d8bb618fe
+           Restore and retained revision match 12/12 arrays. Exclusion and hidden XYZ at (5,5) intact.
+SHA256 input for each surface: dtype.str, str(shape), contiguous row-major bytes per channel x, y, z, mask, generations, growth_exclusions. Previous protected outputs had two cells of padding removed on each edge before hashing.
+PASS: all six trials. Distances are target-to-nearest-triangle distances in voxels. These are geometry checks, with no anatomical reference.
