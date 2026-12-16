@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>PHerc. 139 · Comparaison de tracés</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101511;--text:#f1f3eb;--muted:#b7c2ba;--line:#36433a;--panel:#1b231f;--accent:#bbefbe;--ink:#172a21;--gold:#ffcc74;--pink:#fd77ce}
+body{background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(100%,1224px);padding:24px clamp(14px,3vw,34px);margin:auto}
+header,nav,.line,.tools,.actions,.result{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,.result{justify-content:space-between}
+header{margin-bottom:18px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);font-weight:550;letter-spacing:-.03em;line-height:1.15}h2{font-size:17px;font-weight:600}
+.brand{font-family:ui-monospace,monospace;letter-spacing:1.2px;font-size:12px;color:var(--accent);margin-bottom:8px}
+small,.dim,footer{font-size:13px;color:var(--muted)}
+nav{padding:10px 0;border-block:1px solid var(--line);margin:14px 0}
+.flex{flex:1}
+button,select,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 13px;min-height:39px}
+select{max-width:100%}button,select,label,input{cursor:pointer}button:disabled{opacity:.42;cursor:default}
+button:not(:disabled):hover,select:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink);font-weight:600}
+fieldset{padding:0;border:0;margin:0}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{min-width:0}article>.line{margin:4px 0 8px}
+figcaption{font-size:12px;line-height:1.3;color:var(--muted);margin:5px 0}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+figure{margin:0;min-width:0}
+img,canvas{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#070909;border-radius:4px}
+#caption{margin-bottom:8px}
+.tools{justify-content:space-between;border-top:1px solid var(--line);padding-top:12px;margin:12px 0 14px}
+.tools label{display:flex;gap:8px;align-items:center}
+input{accent-color:var(--accent)}input[type=range]{width:clamp(90px,18vw,220px)}
+#showLine{width:17px;height:17px}label:has(#showLine){color:var(--pink)}
+#method{flex:0 1 auto}
+.answer{background:var(--panel);border-radius:12px;padding:16px;margin-top:12px}
+.actions{gap:7px;margin:12px 0}
+.actions button{background:var(--bg)}.actions button[aria-pressed=true]{background:var(--accent)}
+textarea{display:block;width:100%;min-height:48px;resize:vertical;cursor:text;background:var(--bg)}
+.below{margin-top:14px}.result{margin-top:16px}footer{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--text)}details p{margin:6px 0;max-width:98ch}
+.lineBox{border:1px solid var(--line);border-radius:50px;padding:5px 10px}
+[hidden]{display:none!important}.warning{color:var(--gold)}
+@media(max-width:870px){.frames{grid-template-columns:1fr}.tabs{gap:10px}main{padding-top:16px}.line{gap:6px}.frames figure img,.frames figure canvas{max-width:390px;margin:auto}.frames figcaption{text-align:center}.tools{gap:8px}}
+@media(max-width:475px){body{font-size:14px}nav{gap:6px}button,select{min-height:43px;padding:7px 10px}.answer{padding:11px}.tabs{gap:8px}article>.line{min-height:50px;justify-content:center;text-align:center;align-content:center}.actions button{flex-grow:1}.result button{width:100%}.tools label{flex-wrap:wrap}.result{align-items:flex-start}}
+</style>
+<main>
+<header>
+<div><div class="brand">PHerc. 139 &nbsp;·&nbsp; GrowPatch &nbsp; / &nbsp; 9.362 µm</div><h1>Quel tracé suit le mieux la feuille ?</h1></div>
+<div class="line"><span id="mode" class="lineBox">Comparaison à l’aveugle</span><button type="button" id="language">English</button></div>
+</header>
+<p id="caption" class="dim">Chaque paire montre deux prolongements obtenus au même endroit à partir d’un fragment de 4 × 4 sommets. Compare les fibres et la ligne de coupe avant de choisir.</p>
+<nav aria-label="Parcours des zones">
+<button type="button" id="prev" aria-label="Zone précédente">←</button>
+<select aria-label="Zone" id="site"></select>
+<button type="button" id="next" aria-label="Zone suivante">→</button>
+<span id="position" class="dim" aria-live="polite"></span><span class="flex"></span><strong id="progress"></strong>
+</nav>
+<div class="line" id="revealTools" hidden><label for="method">Comparaison</label><select id="method">
+<option value="blind">Fragments d’origine, ordre du test</option>
+<option value="points">Points seuls · pic m7 / variante</option>
+<option value="smoothed">Point au pic m7 / fragment m7 lissé</option>
+<option value="workflow">Point au pic m7 / fragment de la variante</option>
+</select><span class="dim" id="identity"></span></div>
+<section class="tabs" aria-label="Deux tracés">
+<article>
+<div class="line"><h2 id="name0">Tracé A</h2><small id="hit0"></small></div>
+<div class="frames">
+<figure><img id="img0" alt="Intensité du scanner sur la première surface"><figcaption>Surface A · 260 × 260</figcaption></figure>
+<figure><canvas id="cut0" height="622" width="622" aria-label="Coupe XY, premier tracé"></canvas><figcaption>Coupe XY · 311 × 311 voxels</figcaption></figure>
+</div></article>
+<article>
+<div class="line"><h2 id="name1">Tracé B</h2><small id="hit1"></small></div>
+<div class="frames">
+<figure><img id="img1" alt="Intensité du scanner sur la seconde surface"><figcaption>Surface B · 260 × 260</figcaption></figure>
+<figure><canvas id="cut1" height="622" width="622" aria-label="Coupe XY, second tracé"></canvas><figcaption>Coupe XY · 311 × 311 voxels</figcaption></figure>
+</div></article>
+</section>
+<div class="tools">
+<label for="z"><strong id="slice"></strong><input type="range" min="0" max="4" value="2" step="1" id="z" aria-label="Choisir la coupe XY"></label>
+<label><input id="showLine" type="checkbox" checked> Superposer les tracés</label>
+<label for="contrast">Contraste<select id="contrast"><option value="1">Brut</option><option value="1.5">× 1,5</option><option value="2">× 2</option></select></label>
+</div>
+<section class="answer" id="answer">
+<h2>Lequel conserverais-tu pour poursuivre le tracé ?</h2>
+<p class="dim">Cherche un passage vers une couche voisine ou une rupture dans le motif des fibres. Un tracé régulier peut suivre la mauvaise feuille.</p>
+<div class="actions" role="group" aria-label="Avis pour cette zone">
+<button type="button" data-choice="A">A seulement</button>
+<button type="button" data-choice="B">B seulement</button>
+<button type="button" data-choice="both">Les deux</button>
+<button type="button" data-choice="neither">Aucun</button>
+<button type="button" data-choice="uncertain">Indécidable</button>
+</div>
+<textarea id="notes" rows="2" aria-label="Observations" maxlength="1600" placeholder="Observation facultative, emplacement ou raison du choix"></textarea>
+</section>
+<div class="result"><p id="status" style="overflow-wrap:anywhere;min-width:0" role="status" class="dim">Réponses en mémoire dans cet onglet. Exporte-les avant de fermer.</p>
+<div class="actions">
+<button type="button" id="reveal">Révéler les méthodes</button>
+<button type="button" id="download" class="primary">Exporter mes observations</button>
+</div></div>
+<div class="below" id="confirm" hidden>
+<span class="warning">La révélation fige les avis et affiche les méthodes des deux tracés pour toutes les zones, y compris les zones non notées.</span>
+<div class="actions"><button type="button" id="cancel">Continuer à évaluer</button><button type="button" id="lock">Figer et révéler</button></div>
+</div>
+<footer>
+<p>PHerc. 139 · Scan 20250728140407 · Coupe commune aux deux tracés pour une même zone. Le trait blanc sur la coupe mesure 0,5 mm. Les vues de surface utilisent les grilles natives et leur orientation peut varier.</p>
+<details><summary>Protocole, limites et données</summary>
+<p>Les zones proviennent des tours w027, w032, w042, w057 et w058, à deux hauteurs du scanner. Le choix des sites a été fixé avant la croissance. Le tour w042 recouvre en partie son voisin et sa référence est contestée.</p>
+<p>Chaque surface comporte 14 × 14 sommets. Chaque intervalle est échantillonné 20 fois dans chaque direction. La ligne magenta représente l’intersection des triangles et du plan XY. Son absence indique que la surface ne coupe pas la fenêtre visible. La luminosité brute provient du scanner, sans prédiction d’encre.</p>
+<p>L’ordre des zones et la position des deux fragments ont été mélangés. Cette page ne contient aucune évaluation humaine préalable et n’envoie rien. Les notes sont exportées uniquement à ta demande. La dissimulation des noms est visuelle, le code source contient la correspondance.</p>
+<p>Giorgio Angelotti et al., <i>Vesuvius Challenge – CT Scans of Herculaneum Papyri</i>. Extraits, coupes et projections dérivées sous CC BY-NC 4.0. Données de surface m7 de Scroll Prize. Calculs et interface préparés avec Codex.</p>
+</details>
+</footer></main>
+<script>
+'use strict';
+const sites=/*DATA*/null;
+const digest='DATA_DIGEST';
+const $=id=>document.getElementById(id);
+let index=0, locked=false, paintId=0;
+const notes=sites.map(()=>({choice:null,note:''}));
+const names={smooth_patch:'Fragment m7 lissé',half_patch:'Fragment à mi-chemin',peak_point:'Point au pic m7',half_point:'Point à mi-chemin'};
+let en = false;
+const t = (fr,english) => en ? english : fr;
+const staticText = [
+ ['h1','Which trace best follows the sheet?'],
+ ['#method option[value=blind]','Original patches in review order'],
+ ['#method option[value=points]','Single seed · m7 peak / halfway'],
+ ['#method option[value=smoothed]','m7 peak seed / smoothed m7 patch'],
+ ['#method option[value=workflow]','m7 peak seed / halfway patch'],
+ ['label[for=method]','Comparison'],
+ ['#contrast option[value="1"]','Raw'],
+ ['#contrast option[value="1.5"]','× 1.5'],
+ ['.answer h2','Which would you keep for further tracing?'],
+ ['.answer p','Look for a jump to a neighboring layer or a break in the fiber pattern. A smooth trace can follow the wrong sheet.'],
+ ['[data-choice=A]','A only'],['[data-choice=B]','B only'],
+ ['[data-choice=both]','Both'],['[data-choice=neither]','Neither'],['[data-choice=uncertain]','Cannot tell'],
+ ['#reveal','Reveal methods'],['#download','Export observations'],
+ ['#confirm span','This locks your choices and reveals the methods at every site, including any sites you have skipped.'],
+ ['#cancel','Keep reviewing'],['#lock','Lock and reveal'],
+ ['footer>p','PHerc. 139 · Scan 20250728140407 · The XY window is the same for both traces at each site. The white bar measures 0.5 mm. Surface views use each native grid and may differ in orientation.'],
+ ['details summary','Protocol, limitations and data'],
+ ['details p:nth-of-type(1)','The sites come from w027, w032, w042, w057 and w058 at two heights. Site selection preceded tracing. The w042 reference partly overlaps its neighbor and is disputed.'],
+ ['details p:nth-of-type(2)','Each trace has 14 × 14 vertices with 20 samples per interval along each axis. The magenta line marks triangle intersections with the XY plane. An absent line means the trace misses the visible slice window. Raw brightness comes from the scanner. No ink model was used here.'],
+ ['details p:nth-of-type(3)','The site and patch order are shuffled. This page contains no previous human ratings. It sends nothing and only exports notes on request. The methods are visually concealed. The source contains the assignment.'],
+ ['details p:nth-of-type(4)','Giorgio Angelotti et al., Vesuvius Challenge – CT Scans of Herculaneum Papyri. Crops, slices and surface projections adapted under CC BY-NC 4.0. Scroll Prize m7 surface data. Computation and interface assisted by Codex.']
+].map(([selector,english])=>{const el=document.querySelector(selector);return [el,el.textContent,english]});
+const translatedAttrs=[
+ ['prev','aria-label','Previous site'],['next','aria-label','Next site'],
+ ['site','aria-label','Site'],['img0','alt','CT intensity on surface A'],['img1','alt','CT intensity on surface B'],
+ ['cut0','aria-label','XY slice, trace A'],['cut1','aria-label','XY slice, trace B'],
+ ['z','aria-label','Select XY slice'],['notes','placeholder','Optional location or reason for your choice']
+].map(([id,a,english])=>[$(id),a,$(id).getAttribute(a),english]);
+const intro=$('caption').textContent,disclaimer=$('status').textContent;
+function setLanguage(english){
+ en=english;
+ document.documentElement.lang=t('fr','en');
+ document.title=t('PHerc. 139 · Comparaison de tracés','PHerc. 139 · Trace comparison');
+ $('language').textContent=t('English','Français');
+ for(const [el,fr,eng] of staticText)el.textContent=t(fr,eng);
+ for(const [el,attr,fr,eng] of translatedAttrs)el.setAttribute(attr,t(fr,eng));
+ for(const caption of document.querySelectorAll('canvas+figcaption'))caption.textContent=t('Coupe XY','XY slice')+' · 311 × 311 voxels';
+ document.querySelector('label[for=contrast]').firstChild.nodeValue=t('Contraste','Contrast');
+ $('showLine').nextSibling.nodeValue=t(' Superposer les tracés',' Overlay traces');
+ document.querySelector('nav').setAttribute('aria-label',t('Parcours des zones','Site navigation'));
+ document.querySelector('.tabs').setAttribute('aria-label',t('Deux tracés','Two traces'));
+ document.querySelector('[role=group]').setAttribute('aria-label',t('Avis pour cette zone','Site rating'));
+ $('mode').textContent=locked?t('Avis figés','Choices locked'):t('Comparaison à l’aveugle','Blind comparison');
+ $('caption').textContent=locked?t('Les avis concernent la première comparaison des deux fragments. Les autres vues servent à explorer les méthodes après évaluation.','Choices refer to the original two patches. Explore other methods below after review.'):t(intro,'Both traces at each site grew from a 4 × 4 patch. Compare the fibers and the XY section before choosing.');
+ if(!locked)$('status').textContent=t(disclaimer,'Choices stay in memory in this tab. Export them before closing.');
+ display();
+}
+$('language').onclick=()=>setLanguage(!en);
+const namesEn={smooth_patch:'Smoothed m7 patch',half_patch:'Halfway patch',peak_point:'m7 peak seed',half_point:'Halfway seed'};
+const choiceButtons=Array.from(document.querySelectorAll('[data-choice]'));
+const num=n=>String(n).padStart(2,'0');
+function orderFor(s){
+ if(!locked||$('method').value==='blind')return s.order;
+ return $('method').value==='points'?[0,1]:($('method').value==='smoothed'?[0,2]:[0,3]);
+}
+function sync(){
+ const k=notes.filter(x=>x.choice).length;
+ $('progress').textContent=k+' / '+sites.length+t(' évaluées',' rated');
+ Array.from($('site').options).forEach((opt,n)=>opt.textContent=t('Zone ','Site ')+num(n+1)+(locked?' · '+sites[n].id:'')+(notes[n].choice?'   ✓':''));
+ choiceButtons.forEach(b=>b.setAttribute('aria-pressed',String(notes[index].choice===b.dataset.choice)));
+ $('download').disabled=!notes.some(n=>n.choice||n.note.trim());
+}
+function draw(){
+ const step=Number($('z').value),s=sites[index],order=orderFor(s),serial=++paintId;
+ $('slice').textContent='Z '+(s.xyz[2]+s.z[step]);
+ const scan=new Image();
+ scan.onload=()=>{
+   if(serial!==paintId)return;
+   for(let p=0;p<2;p++){
+    let ctx=$('cut'+p).getContext('2d'),lines=s.views[order[p]].curves[step];
+    ctx.setTransform(2,0,0,2,0,0);
+    ctx.drawImage(scan,0,0);
+    if($('showLine').checked){
+      ctx.beginPath();
+      for(const [x,y,a,b] of lines){ctx.moveTo(x,y);ctx.lineTo(a,b)}
+      ctx.lineWidth=1.65;ctx.lineCap='round';ctx.strokeStyle='#ff68cc';ctx.stroke();
+    }
+    ctx.fillStyle='rgba(0,0,0,.7)';ctx.fillRect(10,289,67,13);
+    ctx.fillStyle='#fff';ctx.fillRect(16,294,500/9.362,2.4);
+    $('hit'+p).textContent=lines.length?'':t('Hors coupe','Off slice');
+   }
+ };
+ scan.src=s.cuts[step];
+ const filter='contrast('+$('contrast').value+')';
+ document.querySelectorAll('img,canvas').forEach(el=>el.style.filter=filter);
+}
+function display(){
+ const s=sites[index],order=orderFor(s);
+ $('site').value=String(index);
+ $('position').textContent='XY '+s.xyz.slice(0,2).join(' · ');
+ $('identity').textContent=s.id;
+ $('prev').disabled=index===0;$('next').disabled=index===sites.length-1;
+ for(let p=0;p<2;p++){
+   const v=s.views[order[p]];
+   $('img'+p).src=v.texture;
+   $('name'+p).textContent=(p?'B':'A')+(locked?' · '+(en?namesEn:names)[v.name]:'');
+ }
+ $('notes').value=notes[index].note;
+ if(locked){
+   const selected=notes[index].choice;
+   const title=choiceButtons.find(b=>b.dataset.choice===selected);
+   $('status').textContent=t('Avis initial sur les fragments · ','Original patch choice · ')+(title?title.textContent:t('Sans réponse','No answer'))+(notes[index].note?' — '+notes[index].note:'');
+ }
+ sync();draw();
+}
+function go(k){index=Math.max(0,Math.min(sites.length-1,k));$('z').value=2;display()}
+sites.forEach((s,i)=>$('site').add(new Option('',String(i))));
+$('site').onchange=()=>go(Number($('site').value));
+$('prev').onclick=()=>go(index-1);$('next').onclick=()=>go(index+1);
+$('z').oninput=draw;$('showLine').onchange=draw;$('contrast').onchange=draw;
+choiceButtons.forEach(b=>b.onclick=()=>{
+ if(locked)return;
+ const n=notes[index];
+ n.choice=n.choice===b.dataset.choice?null:b.dataset.choice;
+ sync();
+});
+$('notes').oninput=()=>{if(!locked){notes[index].note=$('notes').value;sync()}};
+$('reveal').onclick=()=>{$('confirm').hidden=false;$('cancel').focus()};
+$('cancel').onclick=()=>{$('confirm').hidden=true;$('reveal').focus()};
+$('lock').onclick=()=>{
+ locked=true;$('confirm').hidden=true;$('answer').hidden=true;$('reveal').hidden=true;
+ $('revealTools').hidden=false;setLanguage(en);$('method').focus();
+};
+$('method').onchange=display;
+$('download').onclick=()=>{
+ const rows=sites.map((s,i)=>({zone:i+1,id:s.id,xyz:s.xyz,...notes[i],...(locked?{A:s.views[s.order[0]].name,B:s.views[s.order[1]].name}:{})}));
+ const file=new Blob([JSON.stringify({format:'pherc139-review-1',digest,locked,rows},null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='pherc139-'+digest.slice(0,8)+'-'+(locked?'revele':'aveugle')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+setLanguage(false);
+</script>
+</html>

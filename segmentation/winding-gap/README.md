@@ -10,6 +10,8 @@ In this PHerc. 139 example, the middle mesh w032 was hidden. The same CT section
 
 **[Additional tests and an optional guide](supplement/README.md)**. The original model added large deviations on w057. A follow-up evaluates one alternative in another band on the same scan.
 
+**[Try a native GrowPatch start and inspect all 80 runs](growpatch/README.md)**. At 20 sites, the smoothed m7 fragment gave 66.57 mm² of agreement after growth, compared with 63.03 for the halfway fragment and 60.16 for a single m7 peak. Gains came from a few large differences. The point did better at 11 sites. Inspect both the successes and failures with the offline CT and XY viewer.
+
 ## Where does it help?
 
 On three withheld traces the combined model reduced the number of deviations over eight voxels relative to a smoothed m7 peak. It resolved **2,439** such deviations and introduced **763** across **56,893** matched rays. Of the 1,676 net reduction, 1,397 came from a disputed reference, w042. A second model using m7 and geometry alone had the best pooled mean, so both estimators are included.

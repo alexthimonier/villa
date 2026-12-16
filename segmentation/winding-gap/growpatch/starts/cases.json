@@ -1,0 +1,402 @@
+[
+  {
+    "tag": "A-w027-L",
+    "first": 26,
+    "row": 94,
+    "col": 76,
+    "point": {
+      "peak": [
+        2206,
+        3247,
+        3401
+      ],
+      "half": [
+        2206,
+        3247,
+        3401
+      ]
+    },
+    "origin_sha": "5022b737193d8976c0a90f2154c558c1fcd6c957aedd4fa48bdb1f2a5050e4bd",
+    "rays_sha": "da91db6b345fa5f1e4bdf2c901c0ca20b36d3763505bd1de4fca550410dae029"
+  },
+  {
+    "tag": "A-w027-R",
+    "first": 26,
+    "row": 140,
+    "col": 266,
+    "point": {
+      "peak": [
+        2942,
+        3944,
+        4211
+      ],
+      "half": [
+        2942,
+        3941,
+        4211
+      ]
+    },
+    "origin_sha": "5022b737193d8976c0a90f2154c558c1fcd6c957aedd4fa48bdb1f2a5050e4bd",
+    "rays_sha": "da91db6b345fa5f1e4bdf2c901c0ca20b36d3763505bd1de4fca550410dae029"
+  },
+  {
+    "tag": "A-w032-L",
+    "first": 31,
+    "row": 105,
+    "col": 60,
+    "point": {
+      "peak": [
+        2121,
+        3180,
+        3787
+      ],
+      "half": [
+        2121,
+        3181,
+        3787
+      ]
+    },
+    "origin_sha": "c44a936552b1157f6b2a0845e64df1f18d8ded34479b255a5fcecfd34c0e62af",
+    "rays_sha": "add96aa71cb77f743aa12818d299132b6732f3e17e879f6dae4c0cb347431a22"
+  },
+  {
+    "tag": "A-w032-R",
+    "first": 31,
+    "row": 145,
+    "col": 288,
+    "point": {
+      "peak": [
+        2635,
+        4090,
+        4522
+      ],
+      "half": [
+        2634,
+        4092,
+        4522
+      ]
+    },
+    "origin_sha": "c44a936552b1157f6b2a0845e64df1f18d8ded34479b255a5fcecfd34c0e62af",
+    "rays_sha": "add96aa71cb77f743aa12818d299132b6732f3e17e879f6dae4c0cb347431a22"
+  },
+  {
+    "tag": "A-w042-L",
+    "first": 41,
+    "row": 106,
+    "col": 60,
+    "point": {
+      "peak": [
+        3540,
+        2497,
+        4624
+      ],
+      "half": [
+        3540,
+        2494,
+        4624
+      ]
+    },
+    "origin_sha": "23c84f62dbe82faa7230aca9ef76fbc9d28db8f54e00eb162dc6f52110a03af8",
+    "rays_sha": "32456ba28404d940abe2ebbcc4b2e190c5165f477aa24738ce43925cf20f6ca3"
+  },
+  {
+    "tag": "A-w042-R",
+    "first": 41,
+    "row": 95,
+    "col": 358,
+    "point": {
+      "peak": [
+        2327,
+        2824,
+        4439
+      ],
+      "half": [
+        2323,
+        2822,
+        4439
+      ]
+    },
+    "origin_sha": "23c84f62dbe82faa7230aca9ef76fbc9d28db8f54e00eb162dc6f52110a03af8",
+    "rays_sha": "32456ba28404d940abe2ebbcc4b2e190c5165f477aa24738ce43925cf20f6ca3"
+  },
+  {
+    "tag": "A-w057-L",
+    "first": 56,
+    "row": 115,
+    "col": 10,
+    "point": {
+      "peak": [
+        3188,
+        4552,
+        3937
+      ],
+      "half": [
+        3188,
+        4552,
+        3937
+      ]
+    },
+    "origin_sha": "581723a4e099763ca1f66a260427fba5a4ad64acf9cdb9322dbf7c15c3ccac80",
+    "rays_sha": "9ef5354e9c4c848418885b6724b33304b37724bc237d1f7beb366961d4fc4cfc"
+  },
+  {
+    "tag": "A-w057-R",
+    "first": 56,
+    "row": 102,
+    "col": 347,
+    "point": {
+      "peak": [
+        4664,
+        3092,
+        3649
+      ],
+      "half": [
+        4664,
+        3092,
+        3649
+      ]
+    },
+    "origin_sha": "581723a4e099763ca1f66a260427fba5a4ad64acf9cdb9322dbf7c15c3ccac80",
+    "rays_sha": "9ef5354e9c4c848418885b6724b33304b37724bc237d1f7beb366961d4fc4cfc"
+  },
+  {
+    "tag": "A-w058-L",
+    "first": 57,
+    "row": 160,
+    "col": 17,
+    "point": {
+      "peak": [
+        3074,
+        4409,
+        4318
+      ],
+      "half": [
+        3074,
+        4409,
+        4318
+      ]
+    },
+    "origin_sha": "102800f19d0853b79bdbc873425aee104058cbf5d37aafb4b77f73966ede8085",
+    "rays_sha": "62b3ab4b32626b75ce3a4b44b493942eee0d35522a974e282bb7359b22ca1e53"
+  },
+  {
+    "tag": "A-w058-R",
+    "first": 57,
+    "row": 116,
+    "col": 333,
+    "point": {
+      "peak": [
+        4618,
+        2748,
+        3585
+      ],
+      "half": [
+        4618,
+        2748,
+        3584
+      ]
+    },
+    "origin_sha": "102800f19d0853b79bdbc873425aee104058cbf5d37aafb4b77f73966ede8085",
+    "rays_sha": "62b3ab4b32626b75ce3a4b44b493942eee0d35522a974e282bb7359b22ca1e53"
+  },
+  {
+    "tag": "B-w027-L",
+    "first": 26,
+    "row": 324,
+    "col": 123,
+    "point": {
+      "peak": [
+        3119,
+        2899,
+        7697
+      ],
+      "half": [
+        3119,
+        2897,
+        7697
+      ]
+    },
+    "origin_sha": "5022b737193d8976c0a90f2154c558c1fcd6c957aedd4fa48bdb1f2a5050e4bd",
+    "rays_sha": "1d9b253155b997654b77466d2fe02423c23303b4175171d4d3e7ba7f8ca0ff96"
+  },
+  {
+    "tag": "B-w027-R",
+    "first": 26,
+    "row": 312,
+    "col": 283,
+    "point": {
+      "peak": [
+        2847,
+        4452,
+        7541
+      ],
+      "half": [
+        2848,
+        4451,
+        7541
+      ]
+    },
+    "origin_sha": "5022b737193d8976c0a90f2154c558c1fcd6c957aedd4fa48bdb1f2a5050e4bd",
+    "rays_sha": "1d9b253155b997654b77466d2fe02423c23303b4175171d4d3e7ba7f8ca0ff96"
+  },
+  {
+    "tag": "B-w032-L",
+    "first": 31,
+    "row": 337,
+    "col": 103,
+    "point": {
+      "peak": [
+        3067,
+        2882,
+        8099
+      ],
+      "half": [
+        3069,
+        2884,
+        8096
+      ]
+    },
+    "origin_sha": "c44a936552b1157f6b2a0845e64df1f18d8ded34479b255a5fcecfd34c0e62af",
+    "rays_sha": "d2c11e369fd5f22a6affe77f9dfcbfe5caba95fdbe852d0e52eb1a1500708bfe"
+  },
+  {
+    "tag": "B-w032-R",
+    "first": 31,
+    "row": 303,
+    "col": 270,
+    "point": {
+      "peak": [
+        3223,
+        4531,
+        7552
+      ],
+      "half": [
+        3223,
+        4530,
+        7552
+      ]
+    },
+    "origin_sha": "c44a936552b1157f6b2a0845e64df1f18d8ded34479b255a5fcecfd34c0e62af",
+    "rays_sha": "d2c11e369fd5f22a6affe77f9dfcbfe5caba95fdbe852d0e52eb1a1500708bfe"
+  },
+  {
+    "tag": "B-w042-L",
+    "first": 41,
+    "row": 291,
+    "col": 123,
+    "point": {
+      "peak": [
+        4143,
+        3409,
+        7968
+      ],
+      "half": [
+        4142,
+        3409,
+        7967
+      ]
+    },
+    "origin_sha": "23c84f62dbe82faa7230aca9ef76fbc9d28db8f54e00eb162dc6f52110a03af8",
+    "rays_sha": "0fa0ca8438679e4e1c55260e9995f02f59987e5acacaea954ad5297d4841b7a5"
+  },
+  {
+    "tag": "B-w042-R",
+    "first": 41,
+    "row": 268,
+    "col": 348,
+    "point": {
+      "peak": [
+        2302,
+        3144,
+        7712
+      ],
+      "half": [
+        2307,
+        3145,
+        7707
+      ]
+    },
+    "origin_sha": "23c84f62dbe82faa7230aca9ef76fbc9d28db8f54e00eb162dc6f52110a03af8",
+    "rays_sha": "0fa0ca8438679e4e1c55260e9995f02f59987e5acacaea954ad5297d4841b7a5"
+  },
+  {
+    "tag": "B-w057-L",
+    "first": 56,
+    "row": 305,
+    "col": 126,
+    "point": {
+      "peak": [
+        1566,
+        3719,
+        7615
+      ],
+      "half": [
+        1566,
+        3719,
+        7615
+      ]
+    },
+    "origin_sha": "581723a4e099763ca1f66a260427fba5a4ad64acf9cdb9322dbf7c15c3ccac80",
+    "rays_sha": "7d78df5081c2f878c030a543bb3de4ef8286a44f5e935bd3801bf6ebdfb16213"
+  },
+  {
+    "tag": "B-w057-R",
+    "first": 56,
+    "row": 308,
+    "col": 410,
+    "point": {
+      "peak": [
+        4314,
+        4471,
+        7648
+      ],
+      "half": [
+        4314,
+        4471,
+        7648
+      ]
+    },
+    "origin_sha": "581723a4e099763ca1f66a260427fba5a4ad64acf9cdb9322dbf7c15c3ccac80",
+    "rays_sha": "7d78df5081c2f878c030a543bb3de4ef8286a44f5e935bd3801bf6ebdfb16213"
+  },
+  {
+    "tag": "B-w058-L",
+    "first": 57,
+    "row": 326,
+    "col": 95,
+    "point": {
+      "peak": [
+        1730,
+        4301,
+        7580
+      ],
+      "half": [
+        1730,
+        4301,
+        7580
+      ]
+    },
+    "origin_sha": "102800f19d0853b79bdbc873425aee104058cbf5d37aafb4b77f73966ede8085",
+    "rays_sha": "eef0cffe884668cee764bee4ea5440d11f5f063b7057d73aa7ca9c217cfa9e61"
+  },
+  {
+    "tag": "B-w058-R",
+    "first": 57,
+    "row": 326,
+    "col": 407,
+    "point": {
+      "peak": [
+        4393,
+        4383,
+        7605
+      ],
+      "half": [
+        4392,
+        4382,
+        7605
+      ]
+    },
+    "origin_sha": "102800f19d0853b79bdbc873425aee104058cbf5d37aafb4b77f73966ede8085",
+    "rays_sha": "eef0cffe884668cee764bee4ea5440d11f5f063b7057d73aa7ca9c217cfa9e61"
+  }
+]
