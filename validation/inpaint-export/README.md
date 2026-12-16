@@ -4,6 +4,8 @@ On five papyri, the [#3006 exporter](https://github.com/ScrollPrize/villa/pull/3
 
 On the complete PHerc. 800 test, the corrected export reproduced **all four published output TIFFs byte for byte** without the pre-fill trace. The base export required that trace and produced different risk values and trust labels. [See the four runs and limitations below](#full-scoring-on-one-public-pherc-800-hole).
 
+**[Full PHerc. 814 follow-up](example-814/README.md)**. The corrected export alone also reproduced the four published TIFFs across 12,506 cells on this training-scroll example. Of these, 3,686 were in 29 pre-existing gaps with no reference geometry. The two full cases covered 12,703 cells. The other 27 exports were input checks.
+
 The paired exports contained 313 matching pairs of TIFF files, compared by SHA-256. Only the Inpaint summary changed in each pair of scored metadata files. After explicitly clearing that summary, the checker refused all 29 flag sets. Selecting the retained scored revision brought the 29 usable flag sets back.
 
 | Data | Paired exports | Filled positions across runs | Base accepted | Fixed accepted |

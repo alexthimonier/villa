@@ -1,0 +1,62 @@
+{
+  "drift": {
+    "checked_cells": 12505,
+    "not_measured_cells": 1,
+    "unmeasured_do_not_read": 1,
+    "drifted_cells": 3190,
+    "threshold": 2.5,
+    "cells_by_status": {
+      "measured (CT and prediction)": 12441,
+      "measured (CT only)": 64,
+      "not measured: no usable CT or prediction signal at the cell": 1
+    }
+  },
+  "comparison": {
+    "alignment": 0.805,
+    "status": "used",
+    "filled_cells": 12506,
+    "trust": [
+      4186,
+      4335,
+      3985
+    ],
+    "reference_sha256_match": {
+      "inpaint_trust.tif": true,
+      "inpaint_risk.tif": true,
+      "inpaint_drift.tif": true,
+      "inpaint_drift_status.tif": true
+    }
+  },
+  "punched": {
+    "gaps": 20,
+    "cells": 8820,
+    "min_cells": 441,
+    "max_cells": 441,
+    "support": [
+      7172,
+      1068,
+      580
+    ],
+    "trust": [
+      3738,
+      3720,
+      1362
+    ]
+  },
+  "pre_existing": {
+    "gaps": 29,
+    "cells": 3686,
+    "min_cells": 1,
+    "max_cells": 894,
+    "support": [
+      586,
+      1191,
+      1909
+    ],
+    "trust": [
+      448,
+      615,
+      2623
+    ]
+  }
+}

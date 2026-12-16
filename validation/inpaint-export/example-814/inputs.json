@@ -1,0 +1,24 @@
+{
+  "punched": {
+    "gaps": 20,
+    "cells": 8820,
+    "min_cells": 441,
+    "max_cells": 441,
+    "support": [
+      7172,
+      1068,
+      580
+    ]
+  },
+  "pre_existing": {
+    "gaps": 29,
+    "cells": 3686,
+    "min_cells": 1,
+    "max_cells": 894,
+    "support": [
+      586,
+      1191,
+      1909
+    ]
+  }
+}
