@@ -1,0 +1,92 @@
+{
+  "runs-PHerc0009B-20250919131642": {
+    "inpaint_risk.tif": {
+      "expected": "d667ccda712d764d2d8c7c8b619a68a030d5e829d57317113ddb94a04bcfe8e8",
+      "actual": "d667ccda712d764d2d8c7c8b619a68a030d5e829d57317113ddb94a04bcfe8e8"
+    },
+    "inpaint_trust.tif": {
+      "expected": "1bffd81bffbd0edcb280d5adcd1946f0fe9ceeab942894182af90521dfd54305",
+      "actual": "1bffd81bffbd0edcb280d5adcd1946f0fe9ceeab942894182af90521dfd54305"
+    },
+    "inpaint_drift.tif": {
+      "expected": "6e354bab6445800fac74999033d39d5308edccda8b279bc0883a053b3ccc67e2",
+      "actual": "6e354bab6445800fac74999033d39d5308edccda8b279bc0883a053b3ccc67e2"
+    },
+    "inpaint_drift_status.tif": {
+      "expected": "30ec4bf185b4b0ea7d3100f95fd4ebcb43550d6e9c8836976ef478ead26f9456",
+      "actual": "30ec4bf185b4b0ea7d3100f95fd4ebcb43550d6e9c8836976ef478ead26f9456"
+    }
+  },
+  "runs-PHerc0139-20260302000001": {
+    "inpaint_risk.tif": {
+      "expected": "f02c498d443c9cc1ddad6a882f697fa6d1a035edff8f7e77715c5a3e6639c565",
+      "actual": "f02c498d443c9cc1ddad6a882f697fa6d1a035edff8f7e77715c5a3e6639c565"
+    },
+    "inpaint_trust.tif": {
+      "expected": "a2013b516e0a2ae543c245738507ab4e3e5ddff8e0b7423b0ed9e477fb450405",
+      "actual": "a2013b516e0a2ae543c245738507ab4e3e5ddff8e0b7423b0ed9e477fb450405"
+    },
+    "inpaint_drift.tif": {
+      "expected": "24b41cb656d4b01b69ca368ae8267ad4725ee94f78440924baea5b30e37b2dad",
+      "actual": "24b41cb656d4b01b69ca368ae8267ad4725ee94f78440924baea5b30e37b2dad"
+    },
+    "inpaint_drift_status.tif": {
+      "expected": "e249844faf37f98bbee000672e6de08910aa188a54e9e648e60227cbb99df2b5",
+      "actual": "e249844faf37f98bbee000672e6de08910aa188a54e9e648e60227cbb99df2b5"
+    }
+  },
+  "runs-PHerc0800-20251028220955": {
+    "inpaint_risk.tif": {
+      "expected": "f45bac40e26ee9c6e2ec79a75b89224b44a2a6ae53aac75028bf64d5471a04a8",
+      "actual": "f45bac40e26ee9c6e2ec79a75b89224b44a2a6ae53aac75028bf64d5471a04a8"
+    },
+    "inpaint_trust.tif": {
+      "expected": "6c2282c69c408b5b0a0dc88e502036fea8f4f59a06bf4af3a234f2ccfe283176",
+      "actual": "6c2282c69c408b5b0a0dc88e502036fea8f4f59a06bf4af3a234f2ccfe283176"
+    },
+    "inpaint_drift.tif": {
+      "expected": "26b8c691136c7ae1315d412e3035362c6ffe5deacdc32b795ebf9c8b0fe4f6b3",
+      "actual": "26b8c691136c7ae1315d412e3035362c6ffe5deacdc32b795ebf9c8b0fe4f6b3"
+    },
+    "inpaint_drift_status.tif": {
+      "expected": "aec8c8822697b7eb598cae039fb21e2ec17227b2be7865895e67f8a29c00f0f4",
+      "actual": "aec8c8822697b7eb598cae039fb21e2ec17227b2be7865895e67f8a29c00f0f4"
+    }
+  },
+  "runs-PHerc1447-20250702235910": {
+    "inpaint_risk.tif": {
+      "expected": "630c176a7a66f838be00072e0c1d78f6085d4f94ee6d9addd0a2b1752f03cc02",
+      "actual": "630c176a7a66f838be00072e0c1d78f6085d4f94ee6d9addd0a2b1752f03cc02"
+    },
+    "inpaint_trust.tif": {
+      "expected": "3f87132626ef0c1284d174a67b62a2ffc99cfd310b85426f8f9202c406670c5a",
+      "actual": "3f87132626ef0c1284d174a67b62a2ffc99cfd310b85426f8f9202c406670c5a"
+    },
+    "inpaint_drift.tif": {
+      "expected": "fa1a4c70fdef1ccf72e32e02fdf811ccd76500e83f6904ec76b7cf923ec2b6e4",
+      "actual": "fa1a4c70fdef1ccf72e32e02fdf811ccd76500e83f6904ec76b7cf923ec2b6e4"
+    },
+    "inpaint_drift_status.tif": {
+      "expected": "8ffa2c093ab9809c8cbff8c6a50419a8ae71a37c962ee8af322d736924061b03",
+      "actual": "8ffa2c093ab9809c8cbff8c6a50419a8ae71a37c962ee8af322d736924061b03"
+    }
+  },
+  "runs-PHerc1447-20260928183143": {
+    "inpaint_risk.tif": {
+      "expected": "dca8079cefa832329bdbaeffd857f86290cf938e108238231bdb6caaddc0fabe",
+      "actual": "dca8079cefa832329bdbaeffd857f86290cf938e108238231bdb6caaddc0fabe"
+    },
+    "inpaint_trust.tif": {
+      "expected": "e5f6fbd920b404d4d422ee69010f30322d1d901eb21fd97b29c165aebdad8aff",
+      "actual": "e5f6fbd920b404d4d422ee69010f30322d1d901eb21fd97b29c165aebdad8aff"
+    },
+    "inpaint_drift.tif": {
+      "expected": "87fe8233ccf3e216099dbf7cf0e5f65e0f7c7ffaaca0ff143666be6e41ba89ad",
+      "actual": "87fe8233ccf3e216099dbf7cf0e5f65e0f7c7ffaaca0ff143666be6e41ba89ad"
+    },
+    "inpaint_drift_status.tif": {
+      "expected": "9778d47dd56747aeaf16d747f842804380e0d7fa2769ae603961d8e47bf8b679",
+      "actual": "9778d47dd56747aeaf16d747f842804380e0d7fa2769ae603961d8e47bf8b679"
+    }
+  }
+}

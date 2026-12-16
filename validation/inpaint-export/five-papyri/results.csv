@@ -1,0 +1,6 @@
+case,base,fixed,filled_cells,alignment,trusted,check,do_not_read,drift_checked,report_matches,identical,input_bytes
+runs-PHerc0009B-20250919131642,refused,used,441,0.644,27,350,64,441,True,4,416736
+runs-PHerc0139-20260302000001,refused,used,1323,0.761,538,589,196,1323,True,4,485082
+runs-PHerc0800-20251028220955,refused,used,197,0.833,165,32,0,197,True,4,82531
+runs-PHerc1447-20250702235910,refused,used,308,0.845,222,67,19,308,True,4,188830
+runs-PHerc1447-20260928183143,refused,used,3940,0.323,0,0,3940,3850,True,4,759653

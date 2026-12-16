@@ -4,7 +4,9 @@ On five papyri, the [#3006 exporter](https://github.com/ScrollPrize/villa/pull/3
 
 On the complete PHerc. 800 test, the corrected export reproduced **all four published output TIFFs byte for byte** without the pre-fill trace. The base export required that trace and produced different risk values and trust labels. [See the four runs and limitations below](#full-scoring-on-one-public-pherc-800-hole).
 
-**[Full PHerc. 814 follow-up](example-814/README.md)**. The corrected export alone also reproduced the four published TIFFs across 12,506 cells on this training-scroll example. Of these, 3,686 were in 29 pre-existing gaps with no reference geometry. The two full cases covered 12,703 cells. The other 27 exports were input checks.
+**[Full PHerc. 814 follow-up](example-814/README.md)**. The corrected export alone also reproduced the four published TIFFs across 12,506 cells on this training-scroll example. Of these, 3,686 were in 29 pre-existing gaps with no reference geometry. This training-scroll example and the earlier PHerc. 800 test are included in the six cases below.
+
+**[Download and check six exports across five papyri](five-papyri/README.md)**. The corrected exports regenerated 24 out of 24 reference TIFFs byte for byte on 18,715 positions without the pre-fill surfaces or reference outputs. The low-alignment PHerc. 1447 case still rejected all 3,940 positions. The other 23 exports have input checks only. When the pre-fill trace must otherwise travel with each export, [the total ZIP size fell by 48.49%](five-papyri/footprint/README.md).
 
 The paired exports contained 313 matching pairs of TIFF files, compared by SHA-256. Only the Inpaint summary changed in each pair of scored metadata files. After explicitly clearing that summary, the checker refused all 29 flag sets. Selecting the retained scored revision brought the 29 usable flag sets back.
 
@@ -27,7 +29,7 @@ For each pair the native store imported the punched trace without a prior summar
 
 The external library's own [checkSupportFlags](https://github.com/daskaersan/vc-inpaint-trust/blob/v0.1.0/src/lib/InpaintSecondOpinion.cpp#L1312) returned `unverified` before and `used` after. The reported counts and support flags were also checked against the exact cells added since the punched trace. All 28 geometric fingerprints matched the archived second-opinion reports. Each fingerprint covers the cells under review and their local rim.
 
-These are interoperability tests of the selected revision. They reuse stored tracer outputs. They do not measure ink quality, establish sheet identity or show actual third-party adoption. We recomputed the prediction and CT drift scores on one of the 28 archived runs. One deliberately misaligned PHerc. 1447 control is included. Even when its metadata are usable, its archived alignment check rejects the geometry. An initial local attempt using an incomplete prediction cache was excluded. The separate 81-cell control below used public remote data.
+These are interoperability tests of the selected revision. They reuse stored tracer outputs. They do not measure ink quality, establish sheet identity or show actual third-party adoption. The original PHerc. 800 example recomputed the prediction and CT drift scores on one of the 28 archived runs. The five-papyrus check above expands this to five archived runs and the separate PHerc. 814 example. One deliberately misaligned PHerc. 1447 control is included. Even when its metadata are usable, its archived alignment check rejects the geometry. An initial local attempt using an incomplete prediction cache was excluded. The separate 81-cell control below used public remote data.
 
 ## Full scoring on one public PHerc. 800 hole
 

@@ -1,0 +1,31 @@
+Python 3.15.2 zlib 1.2.12
+Manifest SHA256 150adaa4bd9af04b464d402f74ef44979a71b2f4440cc823b9253960ec2b1365
+Native probe 116 checks and four omission controls passed
+{
+  "papyrus": "Total",
+  "distinct_segments": 21,
+  "deliveries": 29,
+  "filled_positions": 82679,
+  "before_files": 346,
+  "after_files": 230,
+  "before_fill_bytes": 14264503,
+  "prefill_bytes": 13365894,
+  "after_bytes": 14270640,
+  "compact_prefill_bytes": 13303225,
+  "before_fill_zip_bytes": 13816772,
+  "before_zip_bytes": 26829913,
+  "after_zip_bytes": 13819062,
+  "compact_before_zip_bytes": 26807924,
+  "before_bytes": 27630397,
+  "compact_before_bytes": 27567728,
+  "added_summary_bytes": 6137,
+  "fewer_bytes": 13359757,
+  "reduction_pct_bytes": "48.3517",
+  "compact_fewer_bytes": 13297088,
+  "compact_reduction_pct_bytes": "48.2343",
+  "added_summary_zip_bytes": 2290,
+  "fewer_zip_bytes": 13010851,
+  "reduction_pct_zip_bytes": "48.4938",
+  "compact_fewer_zip_bytes": 12988862,
+  "compact_reduction_pct_zip_bytes": "48.4516"
+}
