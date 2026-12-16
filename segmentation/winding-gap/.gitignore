@@ -1,0 +1,10 @@
+__pycache__/
+.ruff_cache/
+io/fast
+io/mesh
+io/longrays.dylib
+io/longrays.so
+io/tmp/
+io/build/
+work/
+.venv/

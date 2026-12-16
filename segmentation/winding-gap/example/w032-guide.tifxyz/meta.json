@@ -1,0 +1,22 @@
+{
+  "bbox": [
+    [
+      1807.953369140625,
+      2388.69921875,
+      3185.629638671875
+    ],
+    [
+      4234.427734375,
+      4182.37158203125,
+      5006.888671875
+    ]
+  ],
+  "description": "Experimental winding guide. Surface and recto unverified.",
+  "format": "tifxyz",
+  "scale": [
+    0.05,
+    0.05
+  ],
+  "type": "seg",
+  "uuid": "0e54af83-efd9-411f-82fc-4f03a9f41093"
+}

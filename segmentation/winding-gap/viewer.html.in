@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHerc. 139 · Withheld winding comparison</title>
+<style>
+:root{color-scheme:light dark;--ink:#122e41;--paper:#fcfcfa;--muted:#4b6170;--faint:#e4e9e9;--unknown:#98a1ac;--low:#137e72;--mid:#e7a334;--high:#ac244a}
+@media(prefers-color-scheme:dark){:root{--ink:#e7edf3;--paper:#10212c;--muted:#a9bfce;--faint:#203948;--unknown:#6c7484;--low:#33ab97;--mid:#f6b845;--high:#fc647c}}
+*{box-sizing:border-box}body{max-width:1230px;margin:auto;padding:clamp(16px,3vw,44px);color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3.8vw,38px);letter-spacing:-.03em;line-height:1.13;margin:6px 0}
+h2{font-size:18px;margin:0}p{margin:8px 0;color:var(--muted)}
+small{font-size:14px;color:var(--muted)}select,button{font:inherit;background:var(--paper);color:var(--ink);border:1px solid var(--unknown);border-radius:8px;min-height:44px;padding:6px 9px}
+label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+main{border-block:1px solid var(--faint);margin:16px 0;padding:16px 0}
+.legend{justify-content:flex-start;gap:8px 18px;font-size:14px}
+.legend span:before{display:inline-block;content:'';width:12px;height:12px;margin-right:6px;background:var(--c)}
+.panel{margin-top:22px}.field{position:relative;margin:7px 0}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;cursor:crosshair;touch-action:pan-y}
+.mark{position:absolute;display:none;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid white;box-shadow:0 0 0 1px black;border-radius:50%;pointer-events:none}
+#detail{font-size:15px;min-height:48px;margin-top:12px}#notice{font-weight:500;max-width:90ch}
+output{display:block}input{width:7ch;font:inherit;color:var(--ink);padding:4px;}
+a{color:inherit}footer{margin-top:20px;max-width:100ch}
+</style>
+<header><div><small>PHerc. 139 &nbsp;·&nbsp; CT 20250728140407 &nbsp;·&nbsp; z 3200–4999</small>
+<h1>Reconstructing a withheld winding</h1></div>
+<label>Hidden trace <select id="trial"><option>w027</option><option>w032</option><option>w042</option></select></label></header>
+<p id="info"></p><p id="notice"></p>
+<main><div class="legend"><strong>Absolute depth error</strong><span style="--c:var(--low)">≤ 3 voxels</span><span style="--c:var(--mid)">&gt; 3 to 8</span><span style="--c:var(--high)">&gt; 8</span><span style="--c:var(--unknown)">Reference unavailable</span><span style="--c:var(--faint)">No eligible ray</span></div>
+<div class="panel"><div class="row"><label>Compare <select id="method"><option>Midpoint</option><option>m7 peak</option><option selected>Smoothed m7 peak</option><option>Learned m7</option><option>CT alone</option></select></label><div id="stat0"></div></div>
+<div class="field"><canvas id="grid0" aria-label="Baseline errors on the first input grid"></canvas><div class="mark"></div></div></div>
+<div class="panel"><div class="row"><h2>Combined CT and m7</h2><div id="stat1"></div></div>
+<div class="field"><canvas id="grid1" aria-label="Combined estimate errors on the same first input grid"></canvas><div class="mark"></div></div></div>
+<div class="row"><small>Pick a point on either map, or enter its grid indices.</small><div class="row"><label>Row <input id="r" type="number"></label><label>Column <input id="c" type="number"></label></div></div>
+<output id="detail" aria-live="polite"></output></main>
+<footer><p>Both methods use the same rays from the first mesh. Distances follow its smoothed normal, in voxels of 9.362 µm. Each square represents a grid position, with a nominal spacing of 20 voxels. Depths are displayed to 0.01 voxel. The color bins use unrounded errors.</p>
+<small>Reference traces can contain errors. These measurements do not identify a papyrus sheet or confirm readable text. Data adapted from Giorgio Angelotti et al., <a href="https://scrollprize.org/data#how-to-cite">Vesuvius Challenge</a> · CC BY-NC 4.0 · m7 surface prediction and published team meshes.</small></footer>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("en-US");
+const name=i=>"w"+String(i).padStart(3,"0");
+let g,bytes,atIndex;
+function update(){
+ g=data[el("trial").selectedIndex];
+ const raw=Uint8Array.from(atob(g.data),x=>x.charCodeAt(0));
+ bytes=new DataView(raw.buffer);atIndex=new Int32Array(g.w*g.h).fill(-1);
+ for(let j=0;j<g.n;j++){let i=j*26;const r=bytes.getUint16(i,true)-g.top,c=bytes.getUint16(i+2,true)-g.left;atIndex[r*g.w+c]=i}
+ el("info").textContent=name(g.i)+" → "+name(g.i+2)+"   ·   "+fmt(g.scored)+" rays scored out of "+fmt(g.n)+" eligible   ·   "+fmt(g.n-g.scored)+" excluded";
+ el("notice").textContent=g.i===41?"Known overlap between w041 and w042. This case measures disagreement with a disputed trace.":"";
+ const mid=Math.floor(g.n/2)*26;
+ for(const [id,start,length,offset] of [["r",g.top,g.h,0],["c",g.left,g.w,2]]){let a=el(id);a.min=start;a.max=start+length-1;a.value=bytes.getUint16(mid+offset,true)}
+ paint()
+}
+function paint(){
+ const css=getComputedStyle(document.documentElement);
+ const palette=["unknown","low","mid","high","faint"].map(k=>css.getPropertyValue("--"+k).trim());
+ [el("method").selectedIndex,5].forEach((m,k)=>{
+  const canvas=el("grid"+k);canvas.width=g.w;canvas.height=g.h;
+  const ctx=canvas.getContext("2d");for(let j=0;j<atIndex.length;j++){
+    const i=atIndex[j];ctx.fillStyle=palette[i<0?4:bytes.getUint8(i+20+m)];
+    ctx.fillRect(j%g.w,Math.floor(j/g.w),1,1);
+  }
+  const [mean,hits,far]=g.stats[m];el("stat"+k).textContent=mean.toFixed(2)+" vx mean   ·   "+(hits*100/g.scored).toFixed(1)+"% within 3   ·   "+fmt(far)+" over 8";
+ });inspectPoint()
+}
+function inspectPoint(){
+ const r=el("r").valueAsNumber-g.top,c=el("c").valueAsNumber-g.left;
+ const valid=Number.isInteger(r)&&Number.isInteger(c)&&r>=0&&r<g.h&&c>=0&&c<g.w;
+ document.querySelectorAll(".mark").forEach(d=>{d.style.display=valid?"block":"none";if(valid){d.style.left=100*(c+.5)/g.w+"%";d.style.top=100*(r+.5)/g.h+"%"}});
+ const i=valid?atIndex[r*g.w+c]:-1;
+ const value=k=>(bytes.getUint16(i+k*2,true)/100).toFixed(2);
+ const m=el("method").selectedIndex;
+ el("detail").textContent=!valid?"Choose coordinates inside this map.":i<0?"No eligible ray at these coordinates.":"Depth in voxels   ·   Gap "+value(2)+"   ·   Reference "+(bytes.getUint8(i+20)===0?"unavailable":value(3))+"   ·   "+el("method").selectedOptions[0].textContent+" "+value(4+m)+"   ·   Combined "+value(9);
+}
+document.querySelectorAll("canvas").forEach(canvas=>canvas.addEventListener("click",ev=>{
+ const b=canvas.getBoundingClientRect();
+ el("c").value=g.left+Math.min(g.w-1,Math.floor((ev.clientX-b.left)*g.w/b.width));
+ el("r").value=g.top+Math.min(g.h-1,Math.floor((ev.clientY-b.top)*g.h/b.height));inspectPoint()
+}));
+el("trial").onchange=update;el("method").onchange=paint;el("r").oninput=el("c").oninput=inspectPoint;
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",paint);update()
+</script></html>
