@@ -8,6 +8,8 @@ In this PHerc. 139 example, the middle mesh w032 was hidden. The same CT section
 
 ![PHerc. 139, w032. Smoothed m7, the combined proposal and the reprojected withheld trace, with their corresponding XY sections.](plates/w032-preview.png)
 
+**[Additional tests and an optional guide](supplement/README.md)**. The original model added large deviations on w057. A follow-up evaluates one alternative in another band on the same scan.
+
 ## Where does it help?
 
 On three withheld traces the combined model reduced the number of deviations over eight voxels relative to a smoothed m7 peak. It resolved **2,439** such deviations and introduced **763** across **56,893** matched rays. Of the 1,676 net reduction, 1,397 came from a disputed reference, w042. A second model using m7 and geometry alone had the best pooled mean, so both estimators are included.
