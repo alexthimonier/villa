@@ -1,0 +1,12 @@
+905551222544c8b6c3c80eb9241b86c1f010db0c  src/include/vc/core/util/InpaintSecondOpinion.hpp
+1c83a165fecfcc775b2cd6b1d3517ba54dba39a9  src/include/vc/core/util/InpaintSecondOpinionOutput.hpp
+2e9dd477b6b2b8ceb305c0d2125ba98f38a24fc9  src/lib/InpaintSecondOpinion.cpp
+f80fd42ad700804750a059c090e5c81c4acb219b  src/lib/InpaintSecondOpinionOutput.cpp
+ab2deeb27b5b1f14063b27c2dc0b2dc6fb48bbb3  src/apps/vc_inpaint_second_opinion.cpp
+a2ad3c17b6dfec3751474144ba6bdd7870cb3f57  tests/test_inpaint_second_opinion.cpp
+b72ac20848e340c4e6abaf67c1ebdc51ee1c76be  LICENSE
+9071ce93a924635b5265a3db65df5a4091f3a178  VILLA_COMMIT
+1490c127ef81350571528bc075cd1556e233683f  README.md
+53945d35b0d06c1f1a44d7dd7ef3643e40800f23  CMakeLists.txt
+28893cd91c1c80641a5790a2bc1385429e65ebb0  cmake/vc_inpaint_trust.cmake
+526d9cfef0507f6da5cb72d215f11657b9cde01d  cmake/villa_hook.cmake

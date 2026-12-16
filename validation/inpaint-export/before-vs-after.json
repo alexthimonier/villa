@@ -1,0 +1,27 @@
+{
+  "drift": {
+    "different": 0,
+    "max_abs": 0.0,
+    "pixels": 7560
+  },
+  "drift_status": {
+    "different": 0,
+    "max_abs": 0.0,
+    "pixels": 7560
+  },
+  "risk": {
+    "different": 197,
+    "max_abs": 11.0,
+    "pixels": 7560
+  },
+  "trust": {
+    "different": 61,
+    "max_abs": 1.0,
+    "pixels": 7560,
+    "transitions": {
+      "1->1": 104,
+      "2->1": 61,
+      "2->2": 32
+    }
+  }
+}

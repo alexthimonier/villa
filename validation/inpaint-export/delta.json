@@ -1,0 +1,69 @@
+{
+  "include/vc_object_store/objects/GeometryCoordinates.hpp": {
+    "base": "888f373f4c16afd66a12215655019975e78bdc91aaeb8c162d685c10570d1c7f",
+    "fixed": "272e55b5998218585a2af93586c4c4b497e4e47ed04221047e55ae4765723e9e",
+    "insert": [
+      [
+        105,
+        [
+          "    // Native producers may store a tool label where importers store source metadata.\n",
+          "    if (source.is_string()) source = CoordinateJson{{\"source\", source}};\n"
+        ]
+      ]
+    ]
+  },
+  "include/vc_object_store/objects/SurfaceCreate.hpp": {
+    "base": "ecd1737d13ac05ee9a0b7d8bd3e1d704cc78c46130c6231fffadc86f7c7cf80e",
+    "fixed": "62d4711fee719c863b69c0c4d62bdd4600e3b5ac05eec6aae76d950e628bba99",
+    "insert": [
+      [
+        22,
+        [
+          "// The summary for this surface record. A top-level null explicitly clears a\n",
+          "// summary that may still exist in the original TIFXYZ metadata.\n",
+          "nlohmann::json surfaceInpaintSupport(const nlohmann::json& metadata);\n"
+        ]
+      ]
+    ]
+  },
+  "src/SurfaceCreate.cpp": {
+    "base": "f199724f619952ecf0ca99942c9749b912d34192e35397f604cf8a4ddb55730c",
+    "fixed": "a07518beeb12c4d0e9bbd3dfdaa03a3454f19c4aefae77ee4b70041f2bfcdec6",
+    "insert": [
+      [
+        8,
+        [
+          "nlohmann::json surfaceInpaintSupport(const nlohmann::json& metadata)\n",
+          "{\n",
+          "    if (const auto current = metadata.find(\"inpaint_support\"); current != metadata.end())\n",
+          "        return *current;\n",
+          "    if (const auto source = metadata.find(\"source\"); source != metadata.end() && source->is_object())\n",
+          "        return source->value(\"inpaint_support\", nlohmann::json(nullptr));\n",
+          "    return nullptr;\n",
+          "}\n",
+          "\n"
+        ]
+      ]
+    ]
+  },
+  "src/geometry/SourceMetadata.cpp": {
+    "base": "ea959c76c0fb0f02af848170c9f21e84a0e9787970aa0fb9e6acaa7a3c3a83dd",
+    "fixed": "561d05cd7ba6083d8cbf559bb5ee1731e80bbc13fdcf6a0d82fb650c8d1d60cd",
+    "insert": [
+      [
+        3,
+        [
+          "#include \"vc_object_store/objects/SurfaceCreate.hpp\"\n"
+        ]
+      ],
+      [
+        70,
+        [
+          "        auto support = surfaceInpaintSupport(metadata);\n",
+          "        if (support.is_null()) result.erase(\"inpaint_support\");\n",
+          "        else result[\"inpaint_support\"] = std::move(support);\n"
+        ]
+      ]
+    ]
+  }
+}

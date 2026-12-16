@@ -1,0 +1,51 @@
+{
+  "before": {
+    "exit": 1,
+    "status": "refused_unverified"
+  },
+  "after": {
+    "alignment": 0.833,
+    "trusted": 165,
+    "check": 32,
+    "do_not_read": 0,
+    "filled_cells": 197,
+    "status": "used",
+    "drift_checked": 197,
+    "archive_TIFF_bytes_match": {
+      "inpaint_trust.tif": true,
+      "inpaint_risk.tif": true,
+      "inpaint_drift.tif": true,
+      "inpaint_drift_status.tif": true
+    }
+  },
+  "after-original": {
+    "alignment": 0.833,
+    "trusted": 165,
+    "check": 32,
+    "do_not_read": 0,
+    "filled_cells": 197,
+    "status": "used",
+    "drift_checked": 197,
+    "archive_TIFF_bytes_match": {
+      "inpaint_trust.tif": true,
+      "inpaint_risk.tif": true,
+      "inpaint_drift.tif": true,
+      "inpaint_drift_status.tif": true
+    }
+  },
+  "before-original": {
+    "alignment": 0.833,
+    "trusted": 104,
+    "check": 93,
+    "do_not_read": 0,
+    "filled_cells": 197,
+    "status": "unverified",
+    "drift_checked": 197,
+    "archive_TIFF_bytes_match": {
+      "inpaint_trust.tif": false,
+      "inpaint_risk.tif": false,
+      "inpaint_drift.tif": true,
+      "inpaint_drift_status.tif": true
+    }
+  }
+}
