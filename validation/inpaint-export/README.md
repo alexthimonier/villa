@@ -29,6 +29,8 @@ These are interoperability tests of the selected revision. They reuse stored tra
 
 ## Full scoring on one public PHerc. 800 hole
 
+[Try the 83 KB input on an existing vc-inpaint-trust build](example-800/README.md). The example omits all four output TIFFs.
+
 On segment 20251028220955, without the pre-fill trace, the original CLI refused the base export. On the fixed export the same executable reproduced all four public reference TIFFs **byte for byte**, including the CT drift outputs. Providing the pre-fill trace again gave the same four TIFFs. The measured alignment was 0.833 and all 197 cells had a drift measurement.
 
 | Export | Pre-fill trace | Flags used | Trusted | Check | Do not read |
