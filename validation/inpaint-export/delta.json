@@ -48,12 +48,24 @@
   },
   "src/geometry/SourceMetadata.cpp": {
     "base": "ea959c76c0fb0f02af848170c9f21e84a0e9787970aa0fb9e6acaa7a3c3a83dd",
-    "fixed": "561d05cd7ba6083d8cbf559bb5ee1731e80bbc13fdcf6a0d82fb650c8d1d60cd",
+    "fixed": "2f2a9c70e9ce14a9d6af89df6e4a748a624ec3184326b52e09092c497a1e41f8",
     "insert": [
       [
         3,
         [
           "#include \"vc_object_store/objects/SurfaceCreate.hpp\"\n"
+        ]
+      ],
+      [
+        67,
+        [
+          "        // GrowPatch writes these on the selected record. Imports keep them in source.\n",
+          "        for (const char* key : {\"max_gen\", \"elapsed_time_s\"}) {\n",
+          "            if (const auto value = metadata.find(key); value != metadata.end()) {\n",
+          "                if (value->is_null()) result.erase(key);\n",
+          "                else result[key] = *value;\n",
+          "            }\n",
+          "        }\n"
         ]
       ],
       [

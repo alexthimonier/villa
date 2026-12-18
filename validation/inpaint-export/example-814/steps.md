@@ -2,7 +2,7 @@
 
 This follow-up uses daskaersan’s [vc-inpaint-trust v0.1.0 worked example](https://github.com/daskaersan/vc-inpaint-trust/releases/tag/v0.1.0). The trust model was fitted on this papyrus. The question is whether a native export can reproduce the tool’s output including pre-existing gaps. The original holes in the mesh lack a reference for fill accuracy.
 
-Use the [paired replay](https://github.com/alexthimonier/villa/tree/9ff2eed4d3556f6215e950d07743a015668fb3f9/validation/inpaint-export) through the `audit.py reproduce` step. From that directory, with `INPAINT_DATA` set as in the main instructions and `VERIFY` set to the absolute path of `verify814.py`, use the commands below. This check needs NumPy and OpenCV for Python. The m7 and CT reads require network access.
+Use the [paired replay](../README.md) through the `audit.py reproduce` step. From that directory, with `INPAINT_DATA` set as in the main instructions and `VERIFY` set to the absolute path of `verify814.py`, use the commands below. This check needs NumPy and OpenCV for Python. The m7 and CT reads require network access.
 
 ```sh
 pair=reproduce/example-PHerc0814-20250925161630

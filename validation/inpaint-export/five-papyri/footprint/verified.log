@@ -1,5 +1,5 @@
 Python 3.15.2 zlib 1.2.12
-Manifest SHA256 150adaa4bd9af04b464d402f74ef44979a71b2f4440cc823b9253960ec2b1365
+Manifest SHA256 184f8aee97a7e306eb11c362b15f61a144267651dee69ef4aaa6c75c46f9c56e
 Native probe 116 checks and four omission controls passed
 {
   "papyrus": "Total",
@@ -8,24 +8,24 @@ Native probe 116 checks and four omission controls passed
   "filled_positions": 82679,
   "before_files": 346,
   "after_files": 230,
-  "before_fill_bytes": 14264503,
+  "before_fill_bytes": 14220223,
   "prefill_bytes": 13365894,
-  "after_bytes": 14270640,
+  "after_bytes": 14226360,
   "compact_prefill_bytes": 13303225,
-  "before_fill_zip_bytes": 13816772,
-  "before_zip_bytes": 26829913,
-  "after_zip_bytes": 13819062,
-  "compact_before_zip_bytes": 26807924,
-  "before_bytes": 27630397,
-  "compact_before_bytes": 27567728,
+  "before_fill_zip_bytes": 13804603,
+  "before_zip_bytes": 26817744,
+  "after_zip_bytes": 13806819,
+  "compact_before_zip_bytes": 26795755,
+  "before_bytes": 27586117,
+  "compact_before_bytes": 27523448,
   "added_summary_bytes": 6137,
   "fewer_bytes": 13359757,
-  "reduction_pct_bytes": "48.3517",
+  "reduction_pct_bytes": "48.4293",
   "compact_fewer_bytes": 13297088,
-  "compact_reduction_pct_bytes": "48.2343",
-  "added_summary_zip_bytes": 2290,
-  "fewer_zip_bytes": 13010851,
-  "reduction_pct_zip_bytes": "48.4938",
-  "compact_fewer_zip_bytes": 12988862,
-  "compact_reduction_pct_zip_bytes": "48.4516"
+  "compact_reduction_pct_bytes": "48.3119",
+  "added_summary_zip_bytes": 2216,
+  "fewer_zip_bytes": 13010925,
+  "reduction_pct_zip_bytes": "48.5161",
+  "compact_fewer_zip_bytes": 12988936,
+  "compact_reduction_pct_zip_bytes": "48.4739"
 }

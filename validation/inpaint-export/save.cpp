@@ -32,6 +32,19 @@ int main(int argc, char **argv) try {
     {
         auto write=db.write();
         db.putGeometry(write,id,next.at(0).geometry,db.currentGeometry(write,id)->uuid);
+        // This is a second import into the same object. Preserve its identity,
+        // but only admit fill run data, never answer labels or local paths.
+        auto record=db.objectByUuid(write,id).value();
+        auto metadata=Json::parse(record.meta);
+        const auto& fill=next.at(0);
+        const auto& source=metadata.at("source");
+        Json run={{"max_gen",fill.source.at("max_gen")},{"elapsed_time_s",fill.source.at("elapsed_time_s")}};
+        for (const char* key : {"uuid_derivation","prep_coordinate_factor"})
+            if (source.contains(key)) run[key]=source.at(key);
+        metadata["source"]=std::move(run);
+        record.name=fill.object.name;
+        record.meta=metadata.dump();
+        db.upsertObject(write,record);
         db.setMeta(write,id,"inpaint_support",summary.dump());
         write.commit();
     }

@@ -1,8 +1,10 @@
 # How much surface data has to travel with one Inpaint export?
 
-For a recipient who lacks the pre-fill trace, [Villa #3006](https://github.com/ScrollPrize/villa/pull/3006) lets [vc-inpaint-trust v0.1.0](https://github.com/daskaersan/vc-inpaint-trust/tree/v0.1.0) identify the fill directly from a scored export. Across 29 independent handoffs, the ZIP payload fell from **26,829,913 to 13,819,062 bytes**, a reduction of **48.49%**. The filled surfaces gained 6,137 bytes of metadata in total. The difference comes from leaving out 29 pre-fill directories.
+For a recipient who lacks the pre-fill trace, [Villa #3006](https://github.com/ScrollPrize/villa/pull/3006) lets [vc-inpaint-trust v0.1.0](https://github.com/daskaersan/vc-inpaint-trust/tree/v0.1.0) identify the fill directly from a scored export. Across 29 independent handoffs, the ZIP payload fell from **26,817,744 to 13,806,819 bytes**, a reduction of **48.52%**. The filled surfaces gained 6,137 bytes of metadata in total. The difference comes from leaving out 29 pre-fill directories.
 
-If the recipient already has the matching trace, there is no such transfer saving. Sending the filled surface alone costs **2,290 additional ZIP bytes** across these 29 exports. The new summary still lets the model use the tracer's support flags.
+If the recipient already has the matching trace, there is no such transfer saving. Sending the filled surface alone costs **2,216 additional ZIP bytes** across these 29 exports. The new summary still lets the model use the tracer's support flags.
+
+These measurements use the December 18 replay. Both variants now carry the fill name and run statistics. The [December 16 package](https://github.com/alexthimonier/villa/tree/8ac7fed30dc85b0ea2ba8adb1bdbc8de82cf8e47/validation/inpaint-export/five-papyri/footprint) retains the earlier measurements.
 
 ## Measured payloads
 
@@ -10,12 +12,12 @@ Each row sums independent deliveries in bytes. Percentages use the total before 
 
 | Papyrus | Runs | Before | After | Fewer bytes | ZIP before | ZIP after | Fewer ZIP bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| PHerc. 9B | 11 | 15,262,419 | 7,847,369 | 48.58% | 14,864,875 | 7,619,571 | 48.74% |
-| PHerc. 139 | 3 | 5,052,256 | 2,628,468 | 47.97% | 4,906,719 | 2,545,256 | 48.13% |
-| PHerc. 800 | 8 | 1,402,750 | 721,919 | 48.54% | 1,372,373 | 705,090 | 48.62% |
-| PHerc. 814 | 1 | 1,960,978 | 1,044,912 | 46.71% | 1,901,009 | 1,010,072 | 46.87% |
-| PHerc. 1447 | 6 | 3,951,994 | 2,027,972 | 48.68% | 3,784,937 | 1,939,073 | 48.77% |
-| **Total** | **29** | **27,630,397** | **14,270,640** | **48.35%** | **26,829,913** | **13,819,062** | **48.49%** |
+| PHerc. 9B | 11 | 15,262,943 | 7,847,893 | 48.58% | 14,865,201 | 7,619,880 | 48.74% |
+| PHerc. 139 | 3 | 5,052,402 | 2,628,614 | 47.97% | 4,906,807 | 2,545,340 | 48.13% |
+| PHerc. 800 | 8 | 1,401,908 | 721,077 | 48.56% | 1,372,065 | 704,796 | 48.63% |
+| PHerc. 814 | 1 | 1,961,026 | 1,044,960 | 46.71% | 1,901,037 | 1,010,099 | 46.87% |
+| PHerc. 1447 | 6 | 3,907,838 | 1,983,816 | 49.23% | 3,772,634 | 1,926,704 | 48.93% |
+| **Total** | **29** | **27,586,117** | **14,226,360** | **48.43%** | **26,817,744** | **13,806,819** | **48.52%** |
 
 [Per-run CSV](measured/cases.csv) · [Per-papyrus CSV](measured/summary.csv) · [Verification log](verified.log)
 
@@ -26,7 +28,7 @@ The [release data](https://github.com/daskaersan/vc-inpaint-trust/releases/tag/v
 - **Before** includes the base filled export in `fill.tifxyz/` plus the original trace in `original.tifxyz/`. Each original trace here contains exactly `meta.json`, `x.tif`, `y.tif` and `z.tif`. All 29 have no separate mask.
 - **After** includes the fixed filled export alone. In both versions the script excludes the four second-opinion outputs `inpaint_trust.tif`, `inpaint_risk.tif`, `inpaint_drift.tif` and `inpaint_drift_status.tif`. It keeps all other files, including `inpaint_support.tif` and any mask. Every retained TIFF pair is byte-identical. Only the support summary changes in the parsed metadata. The file count goes from 346 to 230.
 - **Compression** uses a separate in-memory ZIP per delivery, with DEFLATE level 6, sorted file names within each folder, identical folder names across variants, fixed timestamps and permissions, and no directory records. Raw sizes sum actual file lengths. ZIP sizes include entry headers and the central directory.
-- **Smaller original metadata** tests a more conservative comparison. The script replaces only the pre-fill metadata in memory with a compact JSON object containing its two original scale values. This lowers the old total to 27,567,728 raw bytes or 26,807,924 ZIP bytes. The reductions are then 48.23% and 48.45%, respectively. This is a sensitivity check on the four-file TIFXYZ input. A custom delta format could have different costs.
+- **Smaller original metadata** tests a more conservative comparison. The script replaces only the pre-fill metadata in memory with a compact JSON object containing its two original scale values. This lowers the old total to 27,523,448 raw bytes or 26,795,755 ZIP bytes. The reductions are then 48.31% and 48.47%, respectively. This is a sensitivity check on the four-file TIFXYZ input. A custom delta format could have different costs.
 
 ## What the consumer can do
 

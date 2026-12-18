@@ -41,6 +41,18 @@ def row(tag,source,scope):
         assert scored==retained
         assert tifs(out/"scored")==tifs(out/"retained")==tifs(out/"cleared")
         assert tifs(out/"punched")==tifs(out/"original")
+        original=meta(out/"original")
+        assert original==meta(out/"punched")
+        assert meta(out/"scored")==meta(out/"retained")
+        for stage,src in (("original",first),("scored",fill),("cleared",fill)):
+            doc=meta(out/stage)
+            run=meta(src)
+            assert doc["name"]==run.get("name",src.stem)
+            for key in ("max_gen","elapsed_time_s"):
+                assert doc.get(key)==run.get(key),(tag,stage,key)
+            assert doc["uuid"]==original["uuid"] and doc["coordinates"]==original["coordinates"]
+            if src==fill:
+                assert "inpaint_trust" not in doc and "vc_gsfs_params" not in doc
         assert "inpaint_support" not in meta(out/"cleared")
         assert "inpaint_support" not in meta(out/"original")
         assert cleared["plain"]==cleared["original"]=="unverified"
